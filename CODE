@@ -1,0 +1,8 @@
+import re
+first_multiple_input = input().rstrip().split()
+n = int(first_multiple_input[0])
+m = int(first_multiple_input[1])
+matrix = [input() for _ in range(n)]
+decoded = "".join(matrix[i][j] for j in range(m) for i in range(n))
+decoded = re.sub(r'(?<=\w)[^\w]+(?=\w)', ' ', decoded)
+print(decoded)
